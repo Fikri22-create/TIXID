@@ -1,0 +1,46 @@
+@extends('template.app')
+
+@section('content')
+    <div class="container m-3">
+        @if (Session::get('success'))
+            <div class="alert alert-success w-100">{{ Session::get('success') }}</div>
+        @endif
+
+        <div class="d-flex justify-content-end mb-3">
+            <a href="{{ route('staff.promos.export') }}" class="btn btn-secondary me-2">Export (.xlsx)</a>
+            <a href="{{ route('staff.promos.create') }}" class="btn btn-success">Tambah Data</a>
+        </div>
+
+        <h5 class="mt-3">Data Promo</h5>
+        <table class="table table-bordered" id="tablePromo">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Kode Promo</th>
+                    <th>Tipe Promo</th>
+                    <th>Total Potongan</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+@endsection
+
+@push('script')
+    <script>
+        $(function(){
+            $("#tablePromo").DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('staff.promos.datatables') }}",
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'promo_code', name: 'promo_code', orderable: true, searchable: true },
+                    { data: 'type', name: 'type', orderable: false, searchable: false },
+                    { data: 'discount', name: 'discount', orderable: true, searchable: true },
+                    { data: 'btnActions', name: 'btnActions', orderable: false, searchable: false },
+                ]
+            })
+        })
+    </script>
+@endpush
